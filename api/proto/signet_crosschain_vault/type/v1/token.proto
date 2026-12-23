@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package signet_crosschain_vault.type.v1;
+
+import "signet_crosschain_vault/type/v1/chain.proto";
+
+/*
+   Token is the API's canonical model for uniquely and unambiguously identifying any
+   digital asset across any supported chain. It provides a powerful abstraction
+   layer that resolves the complexities of multi-chain asset representation.
+   This allows any part of the API to work with a single, universal
+   concept of a token, regardless of the underlying chain's specific
+   implementation.
+*/
+message Token {
+  /*
+     The commonly accepted symbol, ticker, or code for the token (e.g., "BTC", "ETH", "USDC").
+     It is not unique without the `issuer` and `chain`.
+     Required field.
+  */
+  string code = 1;
+
+  /*
+     Issuer is a reference to the issuing entity of the token.
+     For NATIVE assets on a chain (e.g., ETH on Ethereum, SOL on Solana, TRX on TRON),
+     the issuer is the chain itself, represented by the reserved string __CHAIN__.
+     For ALL other issued assets (e.g., ERC-20 tokens), this is the unique identifier of
+     the issuing entity, such as a smart contract address on Ethereum or a mint
+     account address on Solana.
+     Required field.
+  */
+  string issuer = 2;
+
+  /*
+     The chain on which the token exists. This field disambiguates
+     assets that may share a code and issuer across different chains
+     (e.g., USDC on Ethereum vs. USDC on Solana).
+     Required field.
+  */
+  signet_crosschain_vault.type.v1.Chain chain = 3;
+}

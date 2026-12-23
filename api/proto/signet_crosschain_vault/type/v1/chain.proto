@@ -1,0 +1,45 @@
+syntax = "proto3";
+
+package signet_crosschain_vault.type.v1;
+
+/*
+   Chain identifies a blockchain that the API interacts with and on which
+   value is accounted for.
+*/
+enum Chain {
+  /*
+     Indicates an unknown or unspecified chain. This default value helps
+     prevent accidental assignment and should not be used in practice.
+  */
+  CHAIN_UNSPECIFIED = 0;
+
+  /*
+     The Ethereum public blockchain network.
+     See: https://ethereum.org
+  */
+  CHAIN_ETHEREUM = 1;
+
+  /*
+     The Midnight public blockchain network.
+     See: https://midnight.network
+  */
+  CHAIN_MIDNIGHT = 2;
+
+  /*
+     The TRON public blockchain network.
+     See: https://tron.network
+  */
+  CHAIN_TRON = 3;
+
+  /*
+     The Solana public blockchain network.
+     See: https://solana.com
+  */
+  CHAIN_SOLANA = 4;
+
+  /*
+     The Zcash public blockchain network.
+     See: https://z.cash
+  */
+  CHAIN_ZCASH = 5;
+}

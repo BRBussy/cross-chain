@@ -1,0 +1,19 @@
+{
+  "name": "cross-chain",
+  "private": true,
+  "workspaces": [
+    "api/ts",
+    "backend"
+  ],
+  "scripts": {
+    "api:format": "buf format -w",
+    "api:lint": "buf lint && buf format --diff --exit-code",
+    "api:generate": "buf generate",
+    "build": "yarn api:generate && yarn workspace @signet-crosschain-vault/api build && yarn workspace @signet-crosschain-vault/backend build"
+  },
+  "devDependencies": {
+    "@bufbuild/buf": "^1.76.0",
+    "@bufbuild/protoc-gen-es": "^2.17.0",
+    "typescript": "^7.1.2"
+  }
+}

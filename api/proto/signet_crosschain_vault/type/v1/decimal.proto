@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package signet_crosschain_vault.type.v1;
+
+/*
+   Decimal is an arbitrary-precision decimal number carried as a string, so
+   that it crosses every language boundary without floating point rounding.
+*/
+message Decimal {
+  /*
+     The decimal number in plain notation: an optional sign, digits, and an
+     optional fractional part separated by a point (e.g., "-12.5", "0.000001").
+  */
+  string value = 1;
+}

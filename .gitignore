@@ -1,0 +1,6 @@
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Generated from api/proto by `yarn api:generate`.
+api/ts/src/

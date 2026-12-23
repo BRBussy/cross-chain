@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+package signet_crosschain_vault.type.v1;
+
+import "signet_crosschain_vault/type/v1/decimal.proto";
+import "signet_crosschain_vault/type/v1/token.proto";
+
+/*
+   A canonical structure for representing a precise quantity of a specific
+   digital asset.
+   An Amount is a self-describing monetary value, pairing a Universal Token
+   Identifier (the 'what') with a high-precision Decimal value (the 'how much').
+   This model ensures that a quantity of an asset is never ambiguous.
+*/
+message Amount {
+  /*
+     Token is the unit of account. This field uses the Universal Token Identifier to
+     define exactly WHAT asset is being quantified.
+  */
+  signet_crosschain_vault.type.v1.Token token = 1;
+
+  /*
+     Value is the magnitude of the amount, representing HOW MUCH of the specified
+     token this value holds.
+     CRITICAL: To prevent precision errors, this decimal value MUST be
+     truncated to the exact number of decimal places supported by the
+     token's native chain.
+  */
+  signet_crosschain_vault.type.v1.Decimal value = 2;
+}
